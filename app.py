@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
 from db import Database
 
 app = Flask(__name__)
@@ -34,8 +34,16 @@ def perform_login():
     
     response = dbo.search(email, password)
     if response:
-        return "Welcome"
+        return redirect("/profile")
     else:
         return render_template("login.html", message = 'incorrect login password/email')
+    
+@app.route("/profile")
+def profile():
+    return render_template("profile.html")
+
+@app.route("/NER")
+def ner():
+    return "ner"
 
 app.run(debug=True)
