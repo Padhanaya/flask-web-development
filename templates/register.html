@@ -9,6 +9,11 @@
 <body>
     <h1>NLP App</h1>
     <h3>Register here</h3>
+
+    {% if message %}
+          <p style = "color:red">{{ message }}</p>
+    {% endif %}
+
     <form action ="/perform_registration" method = "POST">
         <label>Name</label><br>
         <input type = "text" name = "user's name" required></br>

@@ -22,8 +22,20 @@ def perform_registration():
     password = request.form.get("user's password")
     result = dbo.insert(name, email, password)
     if result:
-        return "Registration Successful"
+        return render_template("login.html", message = "Registration successful. Kindly login to proceed")
     else:
-        return "email already exists"
+        return render_template("register.html", message ="Email already exist" )
+    
+    
+@app.route("/perform_login", methods = ["post"])
+def perform_login():
+    email = request.form.get("user's email")
+    password = request.form.get("user's password")
+    
+    response = dbo.search(email, password)
+    if response:
+        return "Welcome"
+    else:
+        return render_template("login.html", message = 'incorrect login password/email')
 
 app.run(debug=True)
