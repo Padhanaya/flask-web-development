@@ -44,6 +44,10 @@ def profile():
 
 @app.route("/NER")
 def ner():
-    return "ner"
+    return render_template("ner.html")
+
+@app.route("/perform_ner", method = ["post"])
+def perform_ner():
+    text = request.form.get("ner_text")
 
 app.run(debug=True)
